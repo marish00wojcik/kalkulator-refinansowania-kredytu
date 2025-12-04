@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <title>Kalkulator refinansowania kredytu – Ekspert Finansowy Prestige</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --primary: #e53935;
+      --primary-dark: #b71c1c;
+      --accent: #ff9800;
+      --bg: #f5f5f5;
+      --card-bg: #ffffff;
+      --text-main: #222222;
+      --muted: #777777;
+      --border: #dddddd;
+      --success: #2e7d32;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top left, #ffe0b2, #f5f5f5);
+      color: var(--text-main);
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 12px 32px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: var(--primary-dark);
+    }
+
+    .title-block p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-card {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      min-width: 240px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    }
+
+    .contact-card h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .contact-card p {
+      margin: 2px 0;
+      font-size: 0.9rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .card h3 span.badge {
+      background: rgba(229,57,53,0.12);
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .best-variant {
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: #fafafa;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(229,57,53,0.15);
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary-dark);
+      padding: 4px 0;
+      font-size: 0.85rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .error {
+      margin-top: 8px;
+      color: #b00020;
+      font-size: 0.82rem;
+    }
+
+    .results-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .result-label {
+      color: var(--muted);
+    }
+
+    .result-value {
+      font-weight: 600;
+    }
+
+    .result-highlight {
+      color: var(--success);
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      border-radius: 12px;
+      overflow: hidden;
+      min-width: 520px;
+    }
+
+    thead {
+      background: linear-gradient(90deg, rgba(229,57,53,0.1), rgba(255,152,0,0.08));
+    }
+
+    th, td {
+      padding: 8px 10px;
+      text-align: right;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    tbody tr:nth-child(1) td {
+      font-weight: 500;
+    }
+
+    .tag-info {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .badge-variant {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-green {
+      background: rgba(46,125,50,0.08);
+      color: var(--success);
+    }
+
+    .badge-orange {
+      background: rgba(255,152,0,0.12);
+      color: #e65100;
+    }
+
+    .badge-neutral {
+      background: rgba(158,158,158,0.16);
+      color: #424242;
+    }
+
+    .badge-best {
+      font-size: 0.75rem;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .lead-card {
+      margin-top: 20px;
+    }
+
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+      margin-top: 10px;
+    }
+
+    .lead-consent {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .lead-consent input[type="checkbox"] {
+      margin-top: 3px;
+    }
+
+    .results-animated {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .results-animated.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page {
+        padding: 12px 8px 24px;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .title-block h1 {
+        font-size: 1.4rem;
+      }
+
+      .contact-card {
+        width: 100%;
+      }
+
+      .card {
+        padding: 14px 14px 16px;
+      }
+
+      .form-grid,
+      .lead-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .results-top {
+        gap: 6px;
+      }
+
+      .result-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .result-label {
+        font-size: 0.83rem;
+      }
+
+      .result-value {
+        font-size: 0.95rem;
+      }
+
+      .btn-row {
+        flex-direction: row;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .btn-secondary {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .title-block p {
+        font-size: 0.85rem;
+      }
+
+      .card h3 {
+        font-size: 1rem;
+      }
+
+      input,
+      textarea {
+        font-size: 0.9rem;
+      }
+
+      .btn-primary {
+        font-size: 0.88rem;
+        padding: 9px 14px;
+      }
+
+      .footer-note {
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="title-block">
+        <h1>Kalkulator refinansowania kredytu hipotecznego</h1>
+        <p>Porównanie rat i odsetek – wariant skrócenia okresu vs. obniżenia raty</p>
+      </div>
+
+      <div class="contact-card">
+        <h2>Ekspert Finansowy Prestige</h2>
+        <p><strong>Mariusz Wójcik</strong></p>
+        <p>Expander Advisors</p>
+        <p>Tel: <a href="tel:+48668447655" style="color:#fff; text-decoration:none;">668 447 655</a></p>
+        <p>E-mail: <a href="mailto:mariusz.wojcik@expander.pl" style="color:#fff; text-decoration:none;">mariusz.wojcik@expander.pl</a></p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h3>
+          <span>Dane kredytu – stan obecny i po refinansowaniu</span>
+          <span class="badge">Wejście</span>
+        </h3>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="loanAmount">Aktualna kwota kredytu (PLN)</label>
+            <input id="loanAmount" type="text" inputmode="numeric" placeholder="np. 350000" />
+            <div class="hint">Kapitał pozostający do spłaty.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="currentRate">Aktualne oprocentowanie (%)</label>
+            <input id="currentRate" type="text" inputmode="decimal" placeholder="np. 8,2" />
+            <div class="hint">Roczna stopa procentowa przed refinansowaniem.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="monthsLeft">Pozostałe miesiące do spłaty</label>
+            <input id="monthsLeft" type="text" inputmode="numeric" placeholder="np. 240" />
+            <div class="hint">Ile rat pozostało do końca obecnego kredytu.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="newRate">Nowe oprocentowanie po refinansowaniu (%)</label>
+            <input id="newRate" type="text" inputmode="decimal" value="5,83" placeholder="np. 5,83" />
+            <div class="hint">Propozycja nowego banku (rocznie) – domyślnie 5,83%.</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="calcBtn" type="button" onclick="calculate()">
+            Oblicz oszczędności
+            <span>➜</span>
+          </button>
+          <button class="btn-secondary" type="button" id="resetBtn" onclick="resetForm()">
+            Wyczyść dane
+          </button>
+        </div>
+
+        <div id="errorBox" class="error" style="display:none;"></div>
+
+        <p class="tag-info">
+          Wariant 1 (W1) – skrócenie okresu spłaty przy zachowaniu obecnej raty.<br/>
+          Wariant 2 (W2) – obniżenie raty przy zachowaniu dotychczasowego okresu.
+        </p>
+      </section>
+
+      <section class="card">
+        <h3>
+          <span>Podsumowanie wariantów</span>
+          <span class="badge">Wyniki</span>
+        </h3>
+
+        <p class="best-variant">
+          <span class="badge-variant badge-neutral badge-best" id="bestVariantBadge">
+            Najkorzystniejszy wariant pojawi się po przeliczeniu
+          </span>
+        </p>
+
+        <div class="results-top results-animated">
+          <div class="result-row">
+            <span class="result-label">Rata aktualna:</span>
+            <span class="result-value" id="resCurrentPayment">–</span>
+          </div>
+
+          <div class="result-row">
+            <span class="result-label"><strong>Wariant 1 - ta sama rata - krótszy okres:</strong></span>
+            <span class="result-value"><strong id="resNewTermW1">–</strong></span>
+          </div>
+
+          <div class="result-row">
+            <span class="result-label"><strong>Spłacasz mniej rat:</strong></span>
+            <span class="result-value"><strong id="resMonthsSaved">–</strong></span>
+          </div>
+
+          <div class="result-row">
+            <span class="result-label"><strong>Wariant 2 - niższa rata - aktualny okres:</strong></span>
+            <span class="result-value"><strong id="resNewPaymentW2">–</strong></span>
+          </div>
+
+          <div class="result-row">
+            <span class="result-label"><strong>Twoja rata zmniejsza się o:</strong></span>
+            <span class="result-value"><strong id="resRateDiffW2">–</strong></span>
+          </div>
+
+          <div class="result-row">
+            <span class="result-label">Łączne odsetki – obecnie:</span>
+            <span class="result-value" id="resInterestCurrent">–</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Łączne odsetki – W1:</span>
+            <span class="result-value" id="resInterestW1">–</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Łączne odsetki – W2:</span>
+            <span class="result-value" id="resInterestW2">–</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Oszczędność – W1:</span>
+            <span class="result-value result-highlight" id="resSavingsW1">–</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">Oszczędność – W2:</span>
+            <span class="result-value result-highlight" id="resSavingsW2">–</span>
+          </div>
+        </div>
+
+        <div class="table-wrapper results-animated">
+          <table>
+            <thead>
+              <tr>
+                <th>Wariant</th>
+                <th>Rata miesięczna</th>
+                <th>Łączne odsetki</th>
+                <th>Oszczędność odsetkowa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Stan obecny</td>
+                <td id="tblCurrentPayment">–</td>
+                <td id="tblCurrentInterest">–</td>
+                <td>0&nbsp;zł</td>
+              </tr>
+              <tr>
+                <td>
+                  Wariant 1 – skrócenie okresu<br/>
+                  <span class="badge-variant badge-green">mniej odsetek</span>
+                </td>
+                <td id="tblW1Payment">–</td>
+                <td id="tblW1Interest">–</td>
+                <td id="tblW1Savings">–</td>
+              </tr>
+              <tr>
+                <td>
+                  Wariant 2 – obniżenie raty<br/>
+                  <span class="badge-variant badge-orange">niższa rata</span>
+                </td>
+                <td id="tblW2Payment">–</td>
+                <td id="tblW2Interest">–</td>
+                <td id="tblW2Savings">–</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="footer-note">
+          Wyniki mają charakter poglądowy i nie stanowią oferty w rozumieniu Kodeksu cywilnego.
+          Parametry kredytu w konkretnym banku mogą się różnić. Skontaktuj się z doradcą, aby
+          przygotować indywidualną symulację.
+        </p>
+      </section>
+    </main>
+
+    <section class="card lead-card">
+      <h3>
+        <span>Zostaw kontakt – przygotuję indywidualną symulację</span>
+        <span class="badge">Formularz</span>
+      </h3>
+
+      <form id="leadForm" class="lead-form" onsubmit="return false;">
+        <div class="lead-grid">
+          <div class="field-group">
+            <label for="leadName">Imię i nazwisko</label>
+            <input id="leadName" name="Imię i nazwisko" type="text" required placeholder="np. Jan Kowalski" />
+          </div>
+
+          <div class="field-group">
+            <label for="leadPhone">Telefon</label>
+            <input id="leadPhone" name="Telefon" type="tel" placeholder="np. 600 000 000" />
+          </div>
+
+          <div class="field-group">
+            <label for="leadEmail">E-mail</label>
+            <input id="leadEmail" name="E-mail" type="email" required placeholder="np. jan.kowalski@example.com" />
+          </div>
+
+          <div class="field-group">
+            <label for="leadMessage">Krótki opis sytuacji / oczekiwań</label>
+            <textarea id="leadMessage" name="Opis sytuacji" placeholder="Np. kwota kredytu, obecny bank, Twoje oczekiwania..."></textarea>
+          </div>
+        </div>
+
+        <label class="lead-consent">
+          <input type="checkbox" id="leadConsent" name="Zgoda RODO" required />
+          <span>
+            Wyrażam zgodę na kontakt w sprawie przedstawienia symulacji refinansowania kredytu hipotecznego.
+            Administratorem danych jest Ekspert Finansowy Prestige | Mariusz Wójcik. Dane będą przetwarzane
+            wyłącznie w celu kontaktu zwrotnego.
+          </span>
+        </label>
+
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn-primary" type="button" id="leadSubmitBtn" onclick="sendLeadEmail()">
+            Wyślij zapytanie
+          </button>
+        </div>
+
+        <div id="leadError" class="error" style="display:none;"></div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    function parseNumber(value) {
+      if (typeof value !== "string") return NaN;
+      var cleaned = value.replace(/\s|\u00A0/g, "");
+      var normalized = cleaned.replace(",", ".").trim();
+      if (normalized === "") return NaN;
+      return Number(normalized);
+    }
+
+    function formatPLN(value) {
+      if (!isFinite(value)) return "–";
+      return new Intl.NumberFormat("pl-PL", {
+        style: "currency",
+        currency: "PLN",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function formatMonths(value) {
+      if (!isFinite(value)) return "–";
+      return Math.round(value) + " mies.";
+    }
+
+    function excelPMT(rate, nper, pv) {
+      if (nper <= 0) return NaN;
+      var principal = -pv;
+      if (rate === 0) {
+        return -(principal / nper);
+      }
+      var r1 = Math.pow(1 + rate, nper);
+      var pmt = (rate * principal * r1) / (r1 - 1);
+      return -pmt;
+    }
+
+    function excelNPER(rate, pmt, pv) {
+      if (rate === 0) {
+        if (pmt === 0) return NaN;
+        return pv / pmt;
+      }
+      var denom = pmt - rate * pv;
+      if (denom <= 0 || pmt <= 0) return NaN;
+      return Math.log(pmt / denom) / Math.log(1 + rate);
+    }
+
+    function updateBestVariantBadge(savingsW1, savingsW2) {
+      var badge = document.getElementById("bestVariantBadge");
+      badge.classList.remove("badge-green");
+      badge.classList.remove("badge-orange");
+      badge.classList.remove("badge-neutral");
+
+      var bothValid = isFinite(savingsW1) && isFinite(savingsW2);
+      var onlyW1 = isFinite(savingsW1) && !isFinite(savingsW2);
+      var onlyW2 = !isFinite(savingsW1) && isFinite(savingsW2);
+
+      var threshold = 500;
+
+      if (!bothValid && !onlyW1 && !onlyW2) {
+        badge.textContent = "Najkorzystniejszy wariant pojawi się po przeliczeniu";
+        badge.classList.add("badge-neutral");
+        return;
+      }
+
+      if (onlyW1) {
+        badge.textContent = "Najkorzystniejszy: Wariant 1 – ta sama rata, krótszy okres";
+        badge.classList.add("badge-green");
+        return;
+      }
+
+      if (onlyW2) {
+        badge.textContent = "Najkorzystniejszy: Wariant 2 – niższa rata, aktualny okres";
+        badge.classList.add("badge-orange");
+        return;
+      }
+
+      var diff = Math.abs(savingsW1 - savingsW2);
+
+      if (diff < threshold) {
+        badge.textContent = "Oba warianty dają podobną oszczędność";
+        badge.classList.add("badge-neutral");
+      } else if (savingsW1 > savingsW2) {
+        badge.textContent = "Najkorzystniejszy: Wariant 1 – ta sama rata, krótszy okres";
+        badge.classList.add("badge-green");
+      } else {
+        badge.textContent = "Najkorzystniejszy: Wariant 2 – niższa rata, aktualny okres";
+        badge.classList.add("badge-orange");
+      }
+    }
+
+    function showResultsAnimation() {
+      var els = document.querySelectorAll(".results-animated");
+      for (var i = 0; i < els.length; i++) {
+        els[i].classList.add("is-visible");
+      }
+    }
+
+    function calculate() {
+      var loanAmountInput = document.getElementById("loanAmount");
+      var currentRateInput = document.getElementById("currentRate");
+      var monthsLeftInput = document.getElementById("monthsLeft");
+      var newRateInput = document.getElementById("newRate");
+      var errorBox = document.getElementById("errorBox");
+
+      var loanAmount = parseNumber(loanAmountInput.value);
+      var currentRate = parseNumber(currentRateInput.value);
+      var monthsLeft = parseNumber(monthsLeftInput.value);
+      var newRate = parseNumber(newRateInput.value);
+
+      errorBox.style.display = "none";
+      errorBox.textContent = "";
+
+      var errors = [];
+      if (!isFinite(loanAmount) || loanAmount <= 0) {
+        errors.push("Podaj poprawną kwotę kredytu (większą od zera).");
+      }
+      if (!isFinite(currentRate) || currentRate < 0) {
+        errors.push("Podaj poprawne aktualne oprocentowanie (0 lub więcej).");
+      }
+      if (!isFinite(monthsLeft) || monthsLeft <= 0) {
+        errors.push("Podaj liczbę pozostałych miesięcy do spłaty (większą od zera).");
+      }
+      if (!isFinite(newRate) || newRate < 0) {
+        errors.push("Podaj poprawne nowe oprocentowanie (0 lub więcej).");
+      }
+
+      if (errors.length > 0) {
+        var msg = errors.join(" ");
+        errorBox.style.display = "block";
+        errorBox.textContent = msg;
+        alert(msg);
+        return;
+      }
+
+      var currentRateMonthly = currentRate / 1200.0;
+      var newRateMonthly = newRate / 1200.0;
+
+      var currentPayment = excelPMT(currentRateMonthly, monthsLeft, loanAmount);
+      var newTermW1 = excelNPER(newRateMonthly, currentPayment, loanAmount);
+      var newPaymentW2 = excelPMT(newRateMonthly, monthsLeft, loanAmount);
+      var totalInterestCurrent = currentPayment * monthsLeft - loanAmount;
+
+      var totalInterestW1 = NaN;
+      if (isFinite(newTermW1) && newTermW1 > 0) {
+        totalInterestW1 = currentPayment * newTermW1 - loanAmount;
+      }
+
+      var totalInterestW2 = newPaymentW2 * monthsLeft - loanAmount;
+
+      var savingsW1 = NaN;
+      if (isFinite(totalInterestW1)) {
+        savingsW1 = totalInterestCurrent - totalInterestW1;
+      }
+      var savingsW2 = totalInterestCurrent - totalInterestW2;
+
+      document.getElementById("resCurrentPayment").textContent = formatPLN(currentPayment);
+      document.getElementById("resNewTermW1").textContent =
+        isFinite(newTermW1) && newTermW1 > 0 ? formatMonths(newTermW1) : "–";
+
+      var monthsSaved = NaN;
+      if (isFinite(newTermW1) && newTermW1 > 0) {
+        monthsSaved = monthsLeft - Math.round(newTermW1);
+      }
+      document.getElementById("resMonthsSaved").textContent =
+        isFinite(monthsSaved) && monthsSaved > 0 ? (monthsSaved + " mies.") : "–";
+
+      document.getElementById("resNewPaymentW2").textContent = formatPLN(newPaymentW2);
+
+      var rateDiffW2 = currentPayment - newPaymentW2;
+      document.getElementById("resRateDiffW2").textContent =
+        isFinite(rateDiffW2) && rateDiffW2 > 0 ? formatPLN(rateDiffW2) : formatPLN(0);
+
+      document.getElementById("resInterestCurrent").textContent = formatPLN(totalInterestCurrent);
+      document.getElementById("resInterestW1").textContent =
+        isFinite(totalInterestW1) ? formatPLN(totalInterestW1) : "–";
+      document.getElementById("resInterestW2").textContent = formatPLN(totalInterestW2);
+      document.getElementById("resSavingsW1").textContent =
+        isFinite(savingsW1) ? formatPLN(savingsW1) : "–";
+      document.getElementById("resSavingsW2").textContent = formatPLN(savingsW2);
+
+      document.getElementById("tblCurrentPayment").textContent = formatPLN(currentPayment);
+      document.getElementById("tblCurrentInterest").textContent = formatPLN(totalInterestCurrent);
+
+      document.getElementById("tblW1Payment").textContent = formatPLN(currentPayment);
+      document.getElementById("tblW1Interest").textContent =
+        isFinite(totalInterestW1) ? formatPLN(totalInterestW1) : "–";
+      document.getElementById("tblW1Savings").textContent =
+        isFinite(savingsW1) ? formatPLN(savingsW1) : "–";
+
+      document.getElementById("tblW2Payment").textContent = formatPLN(newPaymentW2);
+      document.getElementById("tblW2Interest").textContent = formatPLN(totalInterestW2);
+      document.getElementById("tblW2Savings").textContent = formatPLN(savingsW2);
+
+      updateBestVariantBadge(savingsW1, savingsW2);
+      showResultsAnimation();
+    }
+
+    function resetForm() {
+      document.getElementById("loanAmount").value = "";
+      document.getElementById("currentRate").value = "";
+      document.getElementById("monthsLeft").value = "";
+      document.getElementById("newRate").value = "5,83";
+      var errorBox = document.getElementById("errorBox");
+      errorBox.style.display = "none";
+      errorBox.textContent = "";
+
+      var ids = [
+        "resCurrentPayment","resNewTermW1","resMonthsSaved","resNewPaymentW2","resRateDiffW2",
+        "resInterestCurrent","resInterestW1","resInterestW2",
+        "resSavingsW1","resSavingsW2",
+        "tblCurrentPayment","tblCurrentInterest",
+        "tblW1Payment","tblW1Interest","tblW1Savings",
+        "tblW2Payment","tblW2Interest","tblW2Savings"
+      ];
+      for (var i = 0; i < ids.length; i++) {
+        document.getElementById(ids[i]).textContent = "–";
+      }
+
+      var badge = document.getElementById("bestVariantBadge");
+      badge.textContent = "Najkorzystniejszy wariant pojawi się po przeliczeniu";
+      badge.classList.remove("badge-green");
+      badge.classList.remove("badge-orange");
+      badge.classList.add("badge-neutral");
+
+      var leadError = document.getElementById("leadError");
+      if (leadError) {
+        leadError.style.display = "none";
+        leadError.textContent = "";
+      }
+    }
+
+    function sendLeadEmail() {
+      var name = document.getElementById("leadName").value.trim();
+      var phone = document.getElementById("leadPhone").value.trim();
+      var email = document.getElementById("leadEmail").value.trim();
+      var message = document.getElementById("leadMessage").value.trim();
+      var consent = document.getElementById("leadConsent").checked;
+      var leadError = document.getElementById("leadError");
+
+      leadError.style.display = "none";
+      leadError.textContent = "";
+
+      var errors = [];
+      if (!name) errors.push("Podaj imię i nazwisko.");
+      if (!email) errors.push("Podaj adres e-mail.");
+      if (!consent) errors.push("Zaznacz zgodę na kontakt (RODO).");
+
+      if (errors.length > 0) {
+        var msg = errors.join(" ");
+        leadError.textContent = msg;
+        leadError.style.display = "block";
+        alert(msg);
+        return;
+      }
+
+      var subject = "Zapytanie o refinansowanie kredytu – kalkulator Prestige";
+
+      var bodyLines = [
+        "Imię i nazwisko: " + name,
+        "Telefon: " + (phone || "-"),
+        "E-mail: " + email,
+        "",
+        "Opis sytuacji / oczekiwań:",
+        message || "-",
+        "",
+        "Wiadomość wysłana z kalkulatora refinansowania kredytu (Ekspert Finansowy Prestige)."
+      ];
+
+      var body = bodyLines.join("\n");
+
+      var mailtoLink =
+        "mailto:mariusz.wojcik@expander.pl" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      window.location.href = mailtoLink;
+    }
+  </script>
+</body>
+</html>
